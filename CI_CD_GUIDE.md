@@ -203,40 +203,55 @@ Add these to your README.md to show build status:
 ## 🎯 Best Practices
 
 1. **Use dev branch** for pre-release testing
-2. **Always test pre-releases** before stable release
-3. **Update CHANGELOG.md** with each release
-4. **Create GitHub Releases** for major versions
-5. **Use semantic versioning** for version numbers
-6. **Tag releases** in git for traceability
+2. **Use Pull Requests** to merge dev → main (even solo!)
+3. **Always test pre-releases** before stable release
+4. **Update CHANGELOG.md** with each release
+5. **Create GitHub Releases** for major versions
+6. **Use semantic versioning** for version numbers
+7. **Tag releases** in git for traceability
+8. **Set up branch protection** on main (see BRANCH_PROTECTION_GUIDE.md)
 
-## 🚀 Example Release Workflow
+## 🚀 Example Release Workflow (with PRs)
 
 ```bash
 # 1. Work on new feature in feature branch
+git checkout dev
 git checkout -b feature/new-telemetry
 # ... make changes ...
 git commit -m "Add new telemetry feature"
 git push origin feature/new-telemetry
 
-# 2. Merge to dev and test with pre-release
-git checkout dev
-git merge feature/new-telemetry
-git push
+# 2. Create PR to dev (feature → dev)
+# Go to GitHub and create PR
+# Review and merge
+
+# 3. Pre-release auto-publishes when merged to dev
 # → Automatically publishes 1.1.0-beta.X to NuGet
 
-# 3. Test the beta in real projects
+# 4. Test the beta in real projects
 dotnet add package Brysageek.ApplicationInsights.Blazor.Wasm --prerelease
 
-# 4. When ready, update version and merge to main
-git checkout main
-git merge dev
+# 5. When ready, update version for release
+git checkout dev
 # Update version in .csproj to 1.1.0
+# Update CHANGELOG.md
 git add .
-git commit -m "Release v1.1.0"
-git tag -a v1.1.0 -m "Release 1.1.0"
-git push && git push --tags
+git commit -m "Bump version to 1.1.0"
+git push
 
-# 5. Create GitHub Release
+# 6. Create PR from dev to main
+# Go to: https://github.com/brysageek/ApplicationInsightsBlazor/compare/main...dev
+# Create PR with title "Release: v1.1.0"
+# Review changes
+# Merge PR
+
+# 7. Tag and create GitHub Release
+git checkout main
+git pull
+git tag -a v1.1.0 -m "Release 1.1.0"
+git push --tags
+
+# 8. Create GitHub Release
 # → Automatically publishes 1.1.0 to NuGet
 ```
 
