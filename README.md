@@ -1,6 +1,12 @@
-# Application Insights Blazor
+# Brysageek Application Insights Blazor WASM
+
+[![Build](https://github.com/Brysageek/ApplicationInsightsBlazor/actions/workflows/build.yml/badge.svg)](https://github.com/Brysageek/ApplicationInsightsBlazor/actions/workflows/build.yml)
+[![NuGet](https://img.shields.io/nuget/v/Brysageek.ApplicationInsights.Blazor.Wasm.svg)](https://www.nuget.org/packages/Brysageek.ApplicationInsights.Blazor.Wasm/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A comprehensive Blazor WebAssembly library that integrates Azure Application Insights telemetry using the Application Insights JavaScript SDK.
+
+**Created by Brysageek**
 
 ## 📦 Project Structure
 
@@ -66,7 +72,22 @@ builder.Services.AddApplicationInsights();
 
 ## 📖 Documentation
 
-See the [library README](src/Brysageek.ApplicationInsights.Blazor.Wasm/README.md) for detailed documentation and API reference.
+- [Library README](src/Brysageek.ApplicationInsights.Blazor.Wasm/README.md) - Detailed API reference
+- [Usage Guide](USAGE.md) - Comprehensive examples
+- [Quick Reference](QUICK_REFERENCE.md) - Quick start guide
+- [CI/CD Guide](CI_CD_GUIDE.md) - Automated publishing setup
+- [Publishing Guide](PUBLISHING_GUIDE.md) - Manual NuGet publishing
+
+## 🔄 CI/CD & Automated Publishing
+
+This project uses GitHub Actions for automated building and publishing:
+
+- **Automatic builds** on every push to main/develop
+- **Pre-release publishing** when pushing to develop branch (e.g., 1.0.0-beta.1)
+- **Stable release publishing** when creating a GitHub Release
+- **Manual workflow triggers** for custom versions
+
+See [CI/CD Guide](CI_CD_GUIDE.md) for setup instructions and usage.
 
 ## 🎯 Sample Application
 

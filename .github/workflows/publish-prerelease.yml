@@ -1,0 +1,90 @@
+name: Publish Pre-release
+
+on:
+  push:
+    branches:
+      - develop
+      - beta
+      - preview
+  workflow_dispatch:
+    inputs:
+      prerelease-suffix:
+        description: 'Pre-release suffix (e.g., beta, alpha, rc)'
+        required: true
+        default: 'beta'
+        type: choice
+        options:
+          - beta
+          - alpha
+          - rc
+          - preview
+      build-number:
+        description: 'Build number (e.g., 1, 2, 3)'
+        required: false
+        type: string
+
+jobs:
+  publish-prerelease:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+    
+    - name: Get Base Version
+      id: base-version
+      run: |
+        BASE_VERSION=$(grep -oP '<Version>\K[^<]+' src/Brysageek.ApplicationInsights.Blazor.Wasm/Brysageek.ApplicationInsights.Blazor.Wasm.csproj | head -1)
+        echo "base-version=$BASE_VERSION" >> $GITHUB_OUTPUT
+        echo "Base version: $BASE_VERSION"
+    
+    - name: Generate Pre-release Version
+      id: version
+      run: |
+        BASE_VERSION="${{ steps.base-version.outputs.base-version }}"
+        
+        if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+          SUFFIX="${{ github.event.inputs.prerelease-suffix }}"
+          if [ -n "${{ github.event.inputs.build-number }}" ]; then
+            BUILD_NUM="${{ github.event.inputs.build-number }}"
+          else
+            BUILD_NUM="${{ github.run_number }}"
+          fi
+        else
+          SUFFIX="beta"
+          BUILD_NUM="${{ github.run_number }}"
+        fi
+        
+        VERSION="${BASE_VERSION}-${SUFFIX}.${BUILD_NUM}"
+        echo "version=$VERSION" >> $GITHUB_OUTPUT
+        echo "Pre-release version: $VERSION"
+    
+    - name: Update Version in Project File
+      run: |
+        VERSION="${{ steps.version.outputs.version }}"
+        sed -i "s|<Version>.*</Version>|<Version>$VERSION</Version>|g" src/Brysageek.ApplicationInsights.Blazor.Wasm/Brysageek.ApplicationInsights.Blazor.Wasm.csproj
+        echo "Updated version to: $VERSION"
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Build
+      run: dotnet build --configuration Release --no-restore
+    
+    - name: Pack NuGet Package
+      run: dotnet pack src/Brysageek.ApplicationInsights.Blazor.Wasm/Brysageek.ApplicationInsights.Blazor.Wasm.csproj --configuration Release --no-build --output ./artifacts
+    
+    - name: Publish to NuGet (Pre-release)
+      run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+      
+    - name: Upload Package Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: nuget-prerelease-${{ steps.version.outputs.version }}
+        path: ./artifacts/*.nupkg
