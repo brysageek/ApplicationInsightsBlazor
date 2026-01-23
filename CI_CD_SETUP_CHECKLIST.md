@@ -48,18 +48,18 @@ The build workflow should have already run when you pushed. Check it:
 
 If it failed, click it to see the error logs.
 
-### 4. Optional: Create a Develop Branch for Pre-releases
+### 4. Optional: Create a dev Branch for Pre-releases
 
 ```bash
-# Create and push develop branch
-git checkout -b develop
-git push -u origin develop
+# Create and push dev branch
+git checkout -b dev
+git push -u origin dev
 
 # Switch back to main
 git checkout main
 ```
 
-Now pushes to `develop` will automatically create pre-release versions!
+Now pushes to `dev` will automatically create pre-release versions!
 
 ## 🎯 Publishing Options
 
@@ -95,9 +95,9 @@ Then future releases will be automated!
 
 ### Option C: Test with Pre-release First
 
-1. **Push to develop branch**:
+1. **Push to dev branch**:
    ```bash
-   git checkout develop
+   git checkout dev
    git push
    ```
 2. **Workflow automatically creates**: `1.0.0-beta.1`
@@ -142,7 +142,7 @@ Then future releases will be automated!
 - Usually dependency or .NET version issues
 
 ### Pre-release not publishing
-- Verify you're pushing to `develop` or `beta` branch
+- Verify you're pushing to `dev` or `beta` branch
 - Check that NuGet API Key secret is set
 
 ## 📊 Monitoring Your Workflows
@@ -160,7 +160,7 @@ You can:
 Once you complete Step 2 (NuGet API Key), your automated CI/CD pipeline is fully operational!
 
 **Future workflow:**
-1. Make changes on `develop` → Auto-publishes pre-release
+1. Make changes on `dev` → Auto-publishes pre-release
 2. Test the pre-release version
 3. Merge to `main` and create GitHub Release → Auto-publishes stable version
 4. Done! 🎉

@@ -82,8 +82,8 @@ builder.Services.AddApplicationInsights();
 
 This project uses GitHub Actions for automated building and publishing:
 
-- **Automatic builds** on every push to main/develop
-- **Pre-release publishing** when pushing to develop branch (e.g., 1.0.0-beta.1)
+- **Automatic builds** on every push to main/dev
+- **Pre-release publishing** when pushing to dev branch (e.g., 1.0.0-beta.1)
 - **Stable release publishing** when creating a GitHub Release
 - **Manual workflow triggers** for custom versions
 

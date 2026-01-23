@@ -25,7 +25,7 @@ Before the workflows can publish to NuGet, you need to add your API key as a Git
 
 ### 1. Build and Test (`build.yml`)
 **Triggers:**
-- Push to `main` or `develop` branches
+- Push to `main` or `dev` branches
 - Pull requests to `main`
 - Manual trigger
 
@@ -53,7 +53,7 @@ Before the workflows can publish to NuGet, you need to add your API key as a Git
 
 ### 3. Publish Pre-release (`publish-prerelease.yml`)
 **Triggers:**
-- Push to `develop`, `beta`, or `preview` branches
+- Push to `dev`, `beta`, or `preview` branches
 - Manual trigger with customizable suffix
 
 **What it does:**
@@ -108,11 +108,11 @@ Before the workflows can publish to NuGet, you need to add your API key as a Git
 
 ### Publishing a Pre-release Version
 
-**Method 1: Automatic (Push to develop/beta/preview branch)**
+**Method 1: Automatic (Push to dev/beta/preview branch)**
 
 ```bash
-# Switch to develop branch
-git checkout develop
+# Switch to dev branch
+git checkout dev
 
 # Make your changes
 git add .
@@ -202,7 +202,7 @@ Add these to your README.md to show build status:
 
 ## 🎯 Best Practices
 
-1. **Use develop branch** for pre-release testing
+1. **Use dev branch** for pre-release testing
 2. **Always test pre-releases** before stable release
 3. **Update CHANGELOG.md** with each release
 4. **Create GitHub Releases** for major versions
@@ -218,8 +218,8 @@ git checkout -b feature/new-telemetry
 git commit -m "Add new telemetry feature"
 git push origin feature/new-telemetry
 
-# 2. Merge to develop and test with pre-release
-git checkout develop
+# 2. Merge to dev and test with pre-release
+git checkout dev
 git merge feature/new-telemetry
 git push
 # → Automatically publishes 1.1.0-beta.X to NuGet
@@ -229,7 +229,7 @@ dotnet add package Brysageek.ApplicationInsights.Blazor.Wasm --prerelease
 
 # 4. When ready, update version and merge to main
 git checkout main
-git merge develop
+git merge dev
 # Update version in .csproj to 1.1.0
 git add .
 git commit -m "Release v1.1.0"
@@ -250,4 +250,4 @@ git push && git push --tags
 
 **Your CI/CD pipeline is now ready!** 🎉
 
-Every commit to `develop` creates a pre-release, and every GitHub Release publishes to NuGet automatically!
+Every commit to `dev` creates a pre-release, and every GitHub Release publishes to NuGet automatically!

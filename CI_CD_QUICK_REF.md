@@ -22,8 +22,8 @@ git push && git push --tags
 
 ### Pre-release (Beta Testing)
 ```bash
-# Option 1: Push to develop
-git checkout develop
+# Option 1: Push to dev
+git checkout dev
 git push
 # → Auto-publishes as 1.0.0-beta.X
 
@@ -35,9 +35,9 @@ git push
 
 | Workflow | Trigger | Version | Purpose |
 |----------|---------|---------|---------|
-| **Build** | Push to main/develop | - | CI validation |
+| **Build** | Push to main/dev | - | CI validation |
 | **Publish** | GitHub Release | Stable (1.0.0) | Production release |
-| **Pre-release** | Push to develop/beta | Pre-release (1.0.0-beta.1) | Testing |
+| **Pre-release** | Push to dev/beta | Pre-release (1.0.0-beta.1) | Testing |
 
 ## 🧪 Testing Pre-releases
 
