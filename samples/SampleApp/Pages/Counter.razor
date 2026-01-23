@@ -1,0 +1,67 @@
+@page "/counter"
+@using Brysageek.ApplicationInsights.Blazor.Wasm.Services
+@using Brysageek.ApplicationInsights.Blazor.Wasm.Models
+@inject IApplicationInsightsService AppInsights
+
+<PageTitle>Counter</PageTitle>
+
+<h1>Counter</h1>
+
+<p role="status">Current count: @currentCount</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+<div class="mt-3">
+    <button class="btn btn-secondary" @onclick="TrackCustomEvent">Track Custom Event</button>
+    <button class="btn btn-info" @onclick="TrackMetric">Track Metric</button>
+    <button class="btn btn-warning" @onclick="SimulateException">Simulate Exception</button>
+</div>
+
+@code {
+    private int currentCount = 0;
+
+    private async Task IncrementCount()
+    {
+        currentCount++;
+        
+        // Track button click as an event
+        await AppInsights.TrackEventAsync("CounterIncremented", new Dictionary<string, string>
+        {
+            ["CurrentCount"] = currentCount.ToString(),
+            ["Page"] = "Counter"
+        });
+    }
+
+    private async Task TrackCustomEvent()
+    {
+        await AppInsights.TrackEventAsync("CustomEventClicked", new Dictionary<string, string>
+        {
+            ["Action"] = "CustomEventButton",
+            ["Timestamp"] = DateTime.UtcNow.ToString("o")
+        });
+    }
+
+    private async Task TrackMetric()
+    {
+        await AppInsights.TrackMetricAsync("CounterValue", currentCount, properties: new Dictionary<string, string>
+        {
+            ["MetricType"] = "Counter"
+        });
+    }
+
+    private async Task SimulateException()
+    {
+        try
+        {
+            throw new InvalidOperationException("This is a simulated exception for testing Application Insights");
+        }
+        catch (Exception ex)
+        {
+            await AppInsights.TrackExceptionAsync(ex, SeverityLevel.Warning, new Dictionary<string, string>
+            {
+                ["Context"] = "Counter Page",
+                ["Action"] = "SimulateException"
+            });
+        }
+    }
+}

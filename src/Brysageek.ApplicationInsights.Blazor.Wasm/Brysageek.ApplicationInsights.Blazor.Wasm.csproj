@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>Brysageek.ApplicationInsights.Blazor.Wasm</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Brysageek</Authors>
+    <Company>Brysageek</Company>
+    <Description>A Blazor WebAssembly library for integrating Azure Application Insights using the JavaScript SDK. Created by Brysageek.</Description>
+    <PackageTags>blazor;wasm;blazor-webassembly;application-insights;azure;telemetry;monitoring;brysageek</PackageTags>
+    <RepositoryUrl>https://github.com/Brysageek/ApplicationInsightsBlazor</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/Brysageek/ApplicationInsightsBlazor</PackageProjectUrl>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.2" />
+  </ItemGroup>
+
+</Project>
