@@ -95,18 +95,6 @@ dotnet run
 
 **Note:** Replace the connection string in `App.razor` with your actual Application Insights connection string.
 
-## 🔧 Building the Library
-
-```bash
-# Build the solution
-dotnet build
-
-# Pack the NuGet package
-dotnet pack src/Brysageek.ApplicationInsights.Blazor.Wasm/Brysageek.ApplicationInsights.Blazor.Wasm.csproj -c Release
-```
-
-The NuGet package will be generated in `src/Brysageek.ApplicationInsights.Blazor.Wasm/bin/Release/`.
-
 ## 📋 Requirements
 
 - .NET 10.0 or later
