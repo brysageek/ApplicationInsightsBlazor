@@ -75,19 +75,6 @@ builder.Services.AddApplicationInsights();
 - [Library README](src/Brysageek.ApplicationInsights.Blazor.Wasm/README.md) - Detailed API reference
 - [Usage Guide](USAGE.md) - Comprehensive examples
 - [Quick Reference](QUICK_REFERENCE.md) - Quick start guide
-- [CI/CD Guide](CI_CD_GUIDE.md) - Automated publishing setup
-- [Publishing Guide](PUBLISHING_GUIDE.md) - Manual NuGet publishing
-
-## 🔄 CI/CD & Automated Publishing
-
-This project uses GitHub Actions for automated building and publishing:
-
-- **Automatic builds** on every push to main/dev
-- **Pre-release publishing** when pushing to dev branch (e.g., 1.0.0-beta.1)
-- **Stable release publishing** when creating a GitHub Release
-- **Manual workflow triggers** for custom versions
-
-See [CI/CD Guide](CI_CD_GUIDE.md) for setup instructions and usage.
 
 ## 🎯 Sample Application
 
